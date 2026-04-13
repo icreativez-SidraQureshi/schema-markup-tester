@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Schema Markup Tester | Validate Structured Data</title>
+    <!-- Link to external CSS -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts for clean typography -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap"
+        rel="stylesheet">
+    <!-- Font Awesome 6 (free icons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+
+<body>
+
+    <div class="app-container">
+        <header class="tool-header">
+            <div class="logo-area">
+                <i class="fas fa-code-branch logo-icon"></i>
+                <h1>Schema Markup <span>Tester</span></h1>
+            </div>
+            <p class="tagline">Validate JSON-LD, Microdata & RDFa structured data | Real-time syntax + semantic check
+            </p>
+        </header>
+
+        <main class="tester-main">
+            <div class="input-panel">
+                <div class="panel-header">
+                    <i class="fas fa-pen-code"></i>
+                    <h2>Structured Data Input</h2>
+                    <div class="action-buttons">
+                        <button id="clearBtn" class="btn-icon" title="Clear editor"><i class="fas fa-eraser"></i>
+                            Clear</button>
+                        <button id="sampleBtn" class="btn-icon" title="Load sample Schema"><i class="fas fa-flask"></i>
+                            Sample</button>
+                    </div>
+                </div>
+                <div class="editor-wrapper">
+                    <textarea id="schemaInput"
+                        placeholder='Paste JSON-LD, Microdata snippet, or RDFa block here...&#10;&#10;Example:&#10;{&#10;  "@context": "https://schema.org",&#10;  "@type": "Article",&#10;  "headline": "Sample Article",&#10;  "author": "Schema Tester"&#10;}'
+                        spellcheck="false"></textarea>
+                </div>
+                <div class="input-footer">
+                    <span id="charCount">0 characters</span>
+                    <button id="validateBtn" class="primary-btn"><i class="fas fa-check-circle"></i> Validate
+                        Schema</button>
+                </div>
+            </div>
+
+            <div class="output-panel">
+                <div class="panel-header">
+                    <i class="fas fa-clipboard-list"></i>
+                    <h2>Validation Results</h2>
+                    <div class="result-status" id="resultBadge">
+                        <span class="status-badge idle">Ready</span>
+                    </div>
+                </div>
+                <div id="resultContainer" class="result-area">
+                    <div class="placeholder-message">
+                        <i class="fas fa-search fa-3x"></i>
+                        <p>Enter schema markup and click "Validate Schema"</p>
+                        <small>Supports JSON-LD (primary), embedded JSON-LD blocks, Microdata (experimental extraction),
+                            and RDFa Lite.</small>
+                    </div>
+                </div>
+                <div class="output-footer" id="downloadSection" style="display: none;">
+                    <button id="downloadReportBtn" class="secondary-btn"><i class="fas fa-download"></i> Download Report
+                        (JSON)</button>
+                </div>
+            </div>
+        </main>
+
+        <footer class="tool-footer">
+            <p><i class="fas fa-shield-alt"></i> Privacy-first: All processing happens locally in your browser. No data
+                sent to servers.</p>
+            <p>Schema.org vocabulary validation + syntax check | Microdata extraction limited to itemscope/itemtype</p>
+        </footer>
+    </div>
+
+    <!-- Link to external JavaScript -->
+    <script src="script.js"></script>
+</body>
+
+</html>
